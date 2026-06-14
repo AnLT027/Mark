@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Học Bạ Điện Tử Tương Lai - Lý Thảo Vy</title>
+    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --cyan: #00f3ff;
+            --purple: #bc13fe;
+            --green: #00ff66;
+            --dark-bg: #05050b;
+            --panel-bg: rgba(10, 15, 30, 0.7);
+            --grid-color: rgba(0, 243, 255, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Rajdhani', sans-serif;
+        }
+
+        body {
+            background-color: var(--dark-bg);
+            /* Tạo lưới ma trận phía sau */
+            background-image: 
+                linear-gradient(var(--grid-color) 1px, transparent 1px),
+                linear-gradient(90deg, var(--grid-color) 1px, transparent 1px);
+            background-size: 30px 30px;
+            color: #fff;
+            min-height: 100vh;
+            padding: 40px 20px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Hiệu ứng tia quét Hologram chạy dọc màn hình */
+        body::after {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, rgba(0, 243, 255, 0), rgba(0, 243, 255, 0.1) 50%, rgba(0, 243, 255, 0));
+            background-size: 100% 10px;
+            animation: scanline 8s linear infinite;
+            pointer-events: none;
+            z-index: 9999;
+        }
+
+        @keyframes scanline {
+            0% { transform: translateY(-100vh); }
+            100% { transform: translateY(100vh); }
+        }
+
+        /* Container chính nổi 3D */
+        .dashboard {
+            width: 100%;
+            max-width: 1250px;
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+            animation: fadeIn 1.5s ease-out;
+            perspective: 1500px;
+            z-index: 10;
+        }
+
+        @keyframes fadeIn {
+            0% { opacity: 0; transform: scale(0.9) translateY(50px); filter: blur(10px); }
+            100% { opacity: 1; transform: scale(1) translateY(0); filter: blur(0); }
+        }
+
+        /* Thẻ Card phong cách HUD */
+        .cyber-card {
+            background: var(--panel-bg);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(0, 243, 255, 0.3);
+            box-shadow: 0 0 20px rgba(0, 243, 255, 0.1), inset 0 0 20px rgba(0, 243, 255, 0.05);
+            padding: 35px;
+            position: relative;
+            /* Cắt vát góc chuẩn giao diện Sci-Fi */
+            clip-path: polygon(0 0, calc(100% - 30px) 0, 100% 30px, 100% 100%, 30px 100%, 0 calc(100% - 30px));
+            transition: all 0.4s ease;
+        }
+
+        .cyber-card:hover {
+            border-color: var(--cyan);
+            box-shadow: 0 0 30px rgba(0, 243, 255, 0.3), inset 0 0 30px rgba(0, 243, 255, 0.1);
+        }
+
+        /* Góc phát sáng (Trang trí) */
+        .cyber-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 15px; height: 15px;
+            border-top: 2px solid var(--cyan);
+            border-left: 2px solid var(--cyan);
+        }
+        .cyber-card::after {
+            content: '';
+            position: absolute;
+            bottom: 0; right: 0; width: 15px; height: 15px;
+            border-bottom: 2px solid var(--cyan);
+            border-right: 2px solid var(--cyan);
+        }
+
+        /* Tiêu đề Glow rực rỡ */
+        .header-title {
+            text-align: center;
+            font-size: 36px;
+            font-weight: 700;
+            color: #fff;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            text-shadow: 0 0 10px var(--cyan), 0 0 20px var(--cyan), 0 0 40px var(--purple);
+            margin-bottom: 5px;
+        }
+
+        .sub-header {
+            text-align: center;
+            color: var(--cyan);
+            font-size: 16px;
+            letter-spacing: 2px;
+            margin-bottom: 30px;
+            text-shadow: 0 0 5px var(--cyan);
+        }
+
+        /* Lưới thông tin cá nhân */
+        .profile-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 15px;
+        }
+
+        .info-group {
+            background: rgba(0, 0, 0, 0.5);
+            border-left: 3px solid var(--purple);
+            padding: 15px;
+            position: relative;
+            overflow: hidden;
+            transition: 0.3s;
+        }
+
+        .info-group:hover {
+            background: rgba(188, 19, 254, 0.1);
+            border-left: 3px solid var(--cyan);
+            transform: translateX(5px);
+        }
+
+        .info-label {
+            display: block;
+            font-size: 12px;
+            color: rgba(255, 255, 255, 0.6);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 4px;
+        }
+
+        .info-value {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--cyan);
+            text-shadow: 0 0 5px rgba(0, 243, 255, 0.5);
+        }
+
+        /* --- Bảng điểm Hologram --- */
+        .table-container {
+            overflow-x: auto;
+            margin-top: 10px;
+        }
+
+        /* Tùy chỉnh thanh cuộn ngang */
+        ::-webkit-scrollbar { height: 8px; }
+        ::-webkit-scrollbar-track { background: rgba(0,0,0,0.3); }
+        ::-webkit-scrollbar-thumb { background: var(--cyan); border-radius: 10px; }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            white-space: nowrap;
+        }
+
+        th, td {
+            padding: 16px;
+            text-align: center;
+            border-bottom: 1px solid rgba(0, 243, 255, 0.15);
+            font-size: 16px;
+        }
+
+        th {
+            background-color: rgba(0, 243, 255, 0.05);
+            color: var(--cyan);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            text-shadow: 0 0 5px rgba(0, 243, 255, 0.5);
+        }
+
+        td { color: #e2e8f0; font-weight: 500; }
+        
+        td:nth-child(2) {
+            text-align: left;
+            color: #fff;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        /* Hiệu ứng hover cho hàng ngang */
+        tbody tr { transition: all 0.2s ease; }
+        tbody tr:hover {
+            background-color: rgba(0, 243, 255, 0.1);
+            transform: scale(1.01);
+            box-shadow: 0 0 15px rgba(0, 243, 255, 0.2);
+        }
+
+        /* Cột điểm Cả năm */
+        .col-year {
+            font-weight: 700;
+            color: #fff;
+            background-color: rgba(188, 19, 254, 0.1);
+            text-shadow: 0 0 8px var(--purple);
+        }
+
+        /* Chữ Đạt (Đ) xanh lá Neon */
+        .badge-pass {
+            color: var(--green);
+            font-weight: 700;
+            text-shadow: 0 0 8px var(--green);
+            font-size: 18px;
+        }
+
+        /* Hàng Tổng Kết cuối bảng */
+        .summary-row th { background-color: rgba(188, 19, 254, 0.15); color: #fff; }
+        .summary-row td { background-color: rgba(0, 0, 0, 0.3); border-bottom: none; }
+        
+        .summary-good {
+            color: var(--green);
+            font-weight: 700;
+            font-size: 18px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-shadow: 0 0 10px var(--green);
+        }
+
+        /* Danh hiệu Học Sinh Giỏi */
+        .badge-excellent {
+            position: relative;
+            display: inline-block;
+            padding: 8px 20px;
+            color: #000;
+            background: var(--cyan);
+            font-weight: 700;
+            font-size: 15px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            /* Cắt vát 2 đầu */
+            clip-path: polygon(10px 0, 100% 0, calc(100% - 10px) 100%, 0 100%);
+            box-shadow: 0 0 15px var(--cyan);
+            animation: pulse-neon 1.5s alternate infinite;
+        }
+
+        @keyframes pulse-neon {
+            0% { filter: drop-shadow(0 0 5px var(--cyan)) drop-shadow(0 0 15px var(--cyan)); }
+            100% { filter: drop-shadow(0 0 10px var(--cyan)) drop-shadow(0 0 30px #fff); }
+        }
+
+    </style>
+</head>
+<body>
+
+<div class="dashboard">
+    
+    <div class="cyber-card">
+        <h1 class="header-title">Dữ Liệu Học Bạ</h1>
+        <div class="sub-header">
+            THPT NGUYỄN HÙNG SƠN // ID: 2305356754
+        </div>
+        
+        <div class="profile-grid">
+            <div class="info-group">
+                <span class="info-label">Họ và Tên</span>
+                <span class="info-value">LÝ THẢO VY</span>
+            </div>
+            <div class="info-group">
+                <span class="info-label">Giới Tính</span>
+                <span class="info-value">NỮ</span>
+            </div>
+            <div class="info-group">
+                <span class="info-label">Ngày Sinh</span>
+                <span class="info-value">05.10.2008</span>
+            </div>
+            <div class="info-group">
+                <span class="info-label">Cư Trú</span>
+                <span class="info-value">TP. Rạch Giá, Kiên Giang</span>
+            </div>
+            <div class="info-group">
+                <span class="info-label">CCCD Định Danh</span>
+                <span class="info-value">091308005832</span>
+            </div>
+            <div class="info-group">
+                <span class="info-label">Khóa 23-24</span>
+                <span class="info-value">Lớp 10A02</span>
+            </div>
+            <div class="info-group">
+                <span class="info-label">Khóa 24-25</span>
+                <span class="info-value">Lớp 11A02</span>
+            </div>
+            <div class="info-group">
+                <span class="info-label">Khóa 25-26</span>
+                <span class="info-value">Lớp 12A02</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="cyber-card">
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th rowspan="2" style="width: 50px;">STT</th>
+                        <th rowspan="2">MODULE MÔN HỌC</th>
+                        <th colspan="3">DATA 2023-2024</th>
+                        <th colspan="3">DATA 2024-2025</th>
+                        <th colspan="3">DATA 2025-2026</th>
+                    </tr>
+                    <tr>
+                        <th>HK1</th><th>HK2</th><th>T.KẾT</th>
+                        <th>HK1</th><th>HK2</th><th>T.KẾT</th>
+                        <th>HK1</th><th>HK2</th><th>T.KẾT</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>01</td><td>Toán học</td>
+                        <td>7,7</td><td>8,1</td><td class="col-year">8,0</td>
+                        <td>9,2</td><td>9,1</td><td class="col-year">9,1</td>
+                        <td>8,3</td><td>8,6</td><td class="col-year">8,5</td>
+                    </tr>
+                    <tr>
+                        <td>02</td><td>Ngữ văn</td>
+                        <td>7,0</td><td>7,7</td><td class="col-year">7,5</td>
+                        <td>8,4</td><td>8,8</td><td class="col-year">8,7</td>
+                        <td>8,6</td><td>8,6</td><td class="col-year">8,6</td>
+                    </tr>
+                    <tr>
+                        <td>03</td><td>Vật lí</td>
+                        <td>8,0</td><td>7,7</td><td class="col-year">7,8</td>
+                        <td>7,5</td><td>7,6</td><td class="col-year">7,6</td>
+                        <td>8,6</td><td>8,7</td><td class="col-year">8,7</td>
+                    </tr>
+                    <tr>
+                        <td>04</td><td>Hóa học</td>
+                        <td>9,3</td><td>8,8</td><td class="col-year">9,0</td>
+                        <td>9,0</td><td>8,7</td><td class="col-year">8,8</td>
+                        <td>7,0</td><td>8,8</td><td class="col-year">8,2</td>
+                    </tr>
+                    <tr>
+                        <td>05</td><td>Lịch sử</td>
+                        <td>9,1</td><td>9,3</td><td class="col-year">9,2</td>
+                        <td>8,2</td><td>9,1</td><td class="col-year">8,8</td>
+                        <td>9,2</td><td>9,1</td><td class="col-year">9,1</td>
+                    </tr>
+                    <tr>
+                        <td>06</td><td>Sinh học</td>
+                        <td>8,4</td><td>8,7</td><td class="col-year">8,6</td>
+                        <td>8,3</td><td>8,3</td><td class="col-year">8,3</td>
+                        <td>7,2</td><td>6,8</td><td class="col-year">6,9</td>
+                    </tr>
+                    <tr>
+                        <td>07</td><td>Tiếng Anh</td>
+                        <td>6,7</td><td>8,6</td><td class="col-year">8,0</td>
+                        <td>7,2</td><td>8,3</td><td class="col-year">7,9</td>
+                        <td>8,1</td><td>7,3</td><td class="col-year">7,6</td>
+                    </tr>
+                    <tr>
+                        <td>08</td><td>Tin học</td>
+                        <td>8,1</td><td>7,7</td><td class="col-year">7,8</td>
+                        <td>8,3</td><td>8,9</td><td class="col-year">8,7</td>
+                        <td>8,6</td><td>9,1</td><td class="col-year">8,9</td>
+                    </tr>
+                    <tr>
+                        <td>09</td><td>GD Thể chất</td>
+                        <td><span class="badge-pass">Đ</span></td><td><span class="badge-pass">Đ</span></td><td class="col-year"><span class="badge-pass">Đ</span></td>
+                        <td><span class="badge-pass">Đ</span></td><td><span class="badge-pass">Đ</span></td><td class="col-year"><span class="badge-pass">Đ</span></td>
+                        <td><span class="badge-pass">Đ</span></td><td><span class="badge-pass">Đ</span></td><td class="col-year"><span class="badge-pass">Đ</span></td>
+                    </tr>
+                    <tr>
+                        <td>10</td><td>HĐ Trải nghiệm, HN</td>
+                        <td><span class="badge-pass">Đ</span></td><td><span class="badge-pass">Đ</span></td><td class="col-year"><span class="badge-pass">Đ</span></td>
+                        <td><span class="badge-pass">Đ</span></td><td><span class="badge-pass">Đ</span></td><td class="col-year"><span class="badge-pass">Đ</span></td>
+                        <td><span class="badge-pass">Đ</span></td><td><span class="badge-pass">Đ</span></td><td class="col-year"><span class="badge-pass">Đ</span></td>
+                    </tr>
+                    <tr>
+                        <td>11</td><td>GDQP và An ninh</td>
+                        <td>8,2</td><td>8,6</td><td class="col-year">8,5</td>
+                        <td>8,6</td><td>7,9</td><td class="col-year">8,1</td>
+                        <td>9,0</td><td>9,8</td><td class="col-year">9,5</td>
+                    </tr>
+                    <tr>
+                        <td>12</td><td>Nội dung GD địa phương</td>
+                        <td><span class="badge-pass">Đ</span></td><td><span class="badge-pass">Đ</span></td><td class="col-year"><span class="badge-pass">Đ</span></td>
+                        <td><span class="badge-pass">Đ</span></td><td><span class="badge-pass">Đ</span></td><td class="col-year"><span class="badge-pass">Đ</span></td>
+                        <td><span class="badge-pass">Đ</span></td><td><span class="badge-pass">Đ</span></td><td class="col-year"><span class="badge-pass">Đ</span></td>
+                    </tr>
+                    
+                    <tr class="summary-row">
+                        <th colspan="2" style="text-align: right; padding-right: 20px;">KẾT QUẢ HỌC TẬP</th>
+                        <td colspan="3" class="summary-good">TỐT</td>
+                        <td colspan="3" class="summary-good">TỐT</td>
+                        <td colspan="3" class="summary-good">TỐT</td>
+                    </tr>
+                    <tr class="summary-row">
+                        <th colspan="2" style="text-align: right; padding-right: 20px;">KẾT QUẢ RÈN LUYỆN</th>
+                        <td colspan="3" class="summary-good">TỐT</td>
+                        <td colspan="3" class="summary-good">TỐT</td>
+                        <td colspan="3" class="summary-good">TỐT</td>
+                    </tr>
+                    <tr class="summary-row">
+                        <th colspan="2" style="text-align: right; padding-right: 20px; padding-bottom: 25px;">DANH HIỆU</th>
+                        <td colspan="3" style="padding-bottom: 25px;"><span class="badge-excellent">Học sinh Giỏi</span></td>
+                        <td colspan="3" style="padding-bottom: 25px;"><span class="badge-excellent">Học sinh Giỏi</span></td>
+                        <td colspan="3" style="padding-bottom: 25px;"><span class="badge-excellent">Học sinh Giỏi</span></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+</div>
+
+</body>
+</html>
